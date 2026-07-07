@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --ll-sky: #aee7ff;
+  --ll-grass: #b6f0a6;
+  --ll-sun: #ffe27a;
+  --ll-candy: #ff9ec4;
+  --ll-grape: #c8a8ff;
+}
+
+@theme inline {
+  --color-ll-sky: var(--ll-sky);
+  --color-ll-grass: var(--ll-grass);
+  --color-ll-sun: var(--ll-sun);
+  --color-ll-candy: var(--ll-candy);
+  --color-ll-grape: var(--ll-grape);
+  --font-ll: "Baloo 2", "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-ll);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* big, chunky, toddler-friendly tap targets */
+.ll-tap {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+@keyframes ll-glow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
