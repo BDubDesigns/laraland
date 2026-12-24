@@ -3,6 +3,8 @@
 FROM node:20-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
+# The image has no git folder and never commits: skip the pre-commit hook.
+ENV HUSKY=0
 RUN npm ci
 
 FROM node:20-slim AS builder
